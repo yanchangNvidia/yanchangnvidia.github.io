@@ -37,7 +37,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .primary-nav a:hover, .primary-nav a[aria-current='page'] { color: var(--green-dark); text-decoration: none; }
 .primary-nav a[aria-current='page']::after { content: ''; position: absolute; height: 2px; background: var(--green); bottom: 0; left: 0; right: 0; }
 main { min-height: 65vh; }
-main:focus, #publications:focus { outline: none; }
+main:focus, #projects:focus { outline: none; }
 .profile { display: grid; grid-template-columns: minmax(0, 1fr) 236px; align-items: center; gap: 108px; padding: 76px 0 68px; }
 .profile.no-portrait { display: block; }
 .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; color: var(--green); font-size: 11px; line-height: 1.5; text-transform: uppercase; letter-spacing: 1.7px; font-weight: 600; }

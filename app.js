@@ -234,8 +234,8 @@
     $('publication-empty').hidden = items.length > 0;
     const total = state.data.publications.length;
     $('publication-count').textContent = state.year === 'all' && !query
-      ? `${total} publication${total === 1 ? '' : 's'}`
-      : `${items.length} of ${total} publication${total === 1 ? '' : 's'}`;
+      ? `${total} project${total === 1 ? '' : 's'}`
+      : `${items.length} of ${total} project${total === 1 ? '' : 's'}`;
   }
 
   function patentKind(item) {
@@ -339,7 +339,8 @@
   }
 
   function route(focus = false) {
-    const requested = window.location.hash.slice(1);
+    const hash = window.location.hash.slice(1);
+    const requested = hash === 'publications' ? 'projects' : hash;
     const current = ['research', 'patents', 'about'].includes(requested) ? requested : 'research';
     document.querySelectorAll('.page-panel').forEach(panel => { panel.hidden = panel.id !== current; });
     document.querySelectorAll('[data-route]').forEach(item => {
@@ -347,7 +348,7 @@
       else item.removeAttribute('aria-current');
     });
     const name = state.data?.profile?.name || 'Yan Chang';
-    document.title = `${name} — ${current === 'research' ? 'Publications' : current === 'patents' ? 'Patents' : 'About'}`;
+    document.title = `${name} — ${current === 'research' ? 'Projects' : current === 'patents' ? 'Patents' : 'About'}`;
     document.querySelectorAll('.publication-visual video').forEach(video => {
       if (current !== 'research' || state.motionPaused) video.pause();
       else video.play().catch(() => {});
